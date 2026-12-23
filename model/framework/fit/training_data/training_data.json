@@ -1,0 +1,155 @@
+{
+  "eos_id": "eos9bll",
+  "slug": "pkasso",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "status": "shape_mismatch",
+  "caveat": "No output is fitted per molecule: charges and macroscopic pKa come from microstate populations built from two site-level models. Neither processed training set is released. The Uni-pKa weights are CC-BY-NC-4.0, so commercial use needs permission.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "endpoints": [
+    {
+      "name": "net_charge_ph1_2",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Average net charge at pH 1.2, computed at run time from the microstate populations that pKasso builds from the two site-level models (libraries); not trained on its own."
+    },
+    {
+      "name": "net_charge_ph4_5",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Average net charge at pH 4.5, computed at run time from the microstate populations that pKasso builds from the two site-level models (libraries); not trained on its own."
+    },
+    {
+      "name": "net_charge_ph6_8",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Average net charge at pH 6.8, computed at run time from the microstate populations that pKasso builds from the two site-level models (libraries); not trained on its own."
+    },
+    {
+      "name": "net_charge_ph7_4",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Average net charge at pH 7.4, computed at run time from the microstate populations that pKasso builds from the two site-level models (libraries); not trained on its own."
+    },
+    {
+      "name": "pka_p4_p3",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Macroscopic pKa of one charge step, computed at run time from the microstate populations that pKasso builds from the two site-level models (libraries); not trained on its own."
+    },
+    {
+      "name": "pka_p3_p2",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Macroscopic pKa of one charge step, computed at run time from the microstate populations that pKasso builds from the two site-level models (libraries); not trained on its own."
+    },
+    {
+      "name": "pka_p2_p1",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Macroscopic pKa of one charge step, computed at run time from the microstate populations that pKasso builds from the two site-level models (libraries); not trained on its own."
+    },
+    {
+      "name": "pka_p1_0",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Macroscopic pKa of one charge step, computed at run time from the microstate populations that pKasso builds from the two site-level models (libraries); not trained on its own."
+    },
+    {
+      "name": "pka_0_m1",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Macroscopic pKa of one charge step, computed at run time from the microstate populations that pKasso builds from the two site-level models (libraries); not trained on its own."
+    },
+    {
+      "name": "pka_m1_m2",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Macroscopic pKa of one charge step, computed at run time from the microstate populations that pKasso builds from the two site-level models (libraries); not trained on its own."
+    },
+    {
+      "name": "pka_m2_m3",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Macroscopic pKa of one charge step, computed at run time from the microstate populations that pKasso builds from the two site-level models (libraries); not trained on its own."
+    },
+    {
+      "name": "pka_m3_m4",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Macroscopic pKa of one charge step, computed at run time from the microstate populations that pKasso builds from the two site-level models (libraries); not trained on its own."
+    }
+  ],
+  "libraries": [
+    {
+      "name": "molgpka-training",
+      "status": "unreleased",
+      "dataset_role": "input-model",
+      "dataset": "MolGpKa training set: ACD/pKa predictions for about 1.6 million ChEMBL compounds (Pan et al., J Chem Inf Model 2021)",
+      "label_origin": "predicted",
+      "reason_code": "not_released",
+      "reason": "Only a 19,999-record example SDF is public (src/datasets/mols.sdf); the labels are predictions of commercial software (ACD/pKa).",
+      "dataset_url": "https://github.com/Xundrug/MolGpKa/tree/master/src/datasets",
+      "evidence": "MolGpKa weights in pKasso are byte-identical to the original release (December 2026 record, caveat)",
+      "confidence": "high"
+    },
+    {
+      "name": "unipka-iupac-v2.3d",
+      "status": "pointer",
+      "dataset_role": "input-model",
+      "dataset": "IUPAC Digitized pKa Dataset v2.3d (Zheng and Lafontant-Joseph, 2026)",
+      "label_origin": "measured",
+      "training_subset": "superset",
+      "data_match": "close",
+      "reason_code": "not_released",
+      "reason": "Uni-pKa was retrained by Bind Research on 24,211 high-confidence rows (10,703 SMILES) of this deposit; the processed training set and the fold splits are not released. eos9bll runs fold 2.",
+      "dataset_url": "https://doi.org/10.5281/zenodo.19112621",
+      "data_license": "CC-BY-NC-4.0",
+      "data_license_source": "https://zenodo.org/records/19112621",
+      "data_license_basis": "deposit-metadata",
+      "evidence": "Zenodo record 19112621: version v2-3d, licence cc-by-nc-4.0 (checked 2026-12-23); checkpoint from huggingface.co/bindresearch/pkasso_unipka",
+      "confidence": "high"
+    }
+  ],
+  "approvals": [
+    {
+      "gate": "data",
+      "decision": "no data, pointers only",
+      "by": "GemmaTuron",
+      "date": "2026-12-02",
+      "note": "IUPAC v2.3d and MolGpKa origins recorded in caveat"
+    },
+    {
+      "gate": "mapping",
+      "decision": "ok",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    },
+    {
+      "gate": "licence",
+      "decision": "leave empty",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    },
+    {
+      "gate": "bucket",
+      "decision": "public",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    },
+    {
+      "gate": "upload",
+      "decision": "upload and push",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    }
+  ],
+  "migration": {
+    "from": "December 2026 record (training_data.json with coverage table)",
+    "collected": "December 2026",
+    "converted": "2026-12-23"
+  }
+}
