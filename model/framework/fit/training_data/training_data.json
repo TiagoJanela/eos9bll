@@ -102,8 +102,6 @@
       "dataset_role": "input-model",
       "dataset": "IUPAC Digitized pKa Dataset v2.3d (Zheng and Lafontant-Joseph, 2026)",
       "label_origin": "measured",
-      "training_subset": "superset",
-      "data_match": "close",
       "reason_code": "not_released",
       "reason": "Uni-pKa was retrained by Bind Research on 24,211 high-confidence rows (10,703 SMILES) of this deposit; the processed training set and the fold splits are not released. eos9bll runs fold 2.",
       "dataset_url": "https://doi.org/10.5281/zenodo.19112621",
@@ -111,7 +109,8 @@
       "data_license_source": "https://zenodo.org/records/19112621",
       "data_license_basis": "deposit-metadata",
       "evidence": "Zenodo record 19112621: version v2-3d, licence cc-by-nc-4.0 (checked 2026-12-23); checkpoint from huggingface.co/bindresearch/pkasso_unipka",
-      "confidence": "high"
+      "confidence": "high",
+      "note": "Only the rows chosen by the retraining team were used, so this deposit has more rows than the model saw."
     }
   ],
   "approvals": [
